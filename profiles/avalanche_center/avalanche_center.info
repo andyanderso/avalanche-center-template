@@ -120,7 +120,6 @@ dependencies[] = danger_rose
 dependencies[] = avalanche_danger_map
 dependencies[] = avalanche_glossary
 dependencies[] = avalanche_social_meta
-dependencies[] = avalanche_forecast_tool
 dependencies[] = avalanche_center_update
 
 ; --- Themes ---
