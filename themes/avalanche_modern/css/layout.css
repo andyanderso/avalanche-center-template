@@ -106,6 +106,66 @@ html.admin-bar .am-header .tb-megamenu .nav-collapse {
   transition: background 0.18s ease, color 0.18s ease;
 }
 .am-social:hover { background: rgba(255,255,255,0.12); color: #fff; text-decoration: none; }
+/* Highlighted social menu links (theme setting "Highlight menu links to").
+   For each network a center ticks, its links in the main (mega) menu are drawn
+   in the network's colour with its icon, like Donate, and in the phone
+   quick-link row as a round icon. Its small header icon then hides. */
+.am-highlight-facebook  .tb-megamenu .nav > li > a[href*="facebook.com"] {
+  background-color: #1877f2 !important; color: #fff !important; box-shadow: none !important;
+}
+.am-highlight-facebook  .tb-megamenu .nav > li > a[href*="facebook.com"]:hover,
+.am-highlight-facebook  .tb-megamenu .nav > li > a[href*="facebook.com"]:focus-visible { background-color: #0f63d1 !important; }
+.am-highlight-facebook  .tb-megamenu a[href*="facebook.com"]::before,
+.am-highlight-facebook  .block-menu-menu-responsive-links a[href*="facebook.com"]::before { content: "\f09a"; }
+.am-highlight-facebook:has(.tb-megamenu a[href*="facebook.com"], .block-menu-menu-responsive-links a[href*="facebook.com"]) .am-social--facebook { display: none; }
+.am-highlight-instagram  .tb-megamenu .nav > li > a[href*="instagram.com"] {
+  background-color: #c13584 !important; color: #fff !important; box-shadow: none !important;
+}
+.am-highlight-instagram  .tb-megamenu .nav > li > a[href*="instagram.com"]:hover,
+.am-highlight-instagram  .tb-megamenu .nav > li > a[href*="instagram.com"]:focus-visible { background-color: #a12a6f !important; }
+.am-highlight-instagram  .tb-megamenu a[href*="instagram.com"]::before,
+.am-highlight-instagram  .block-menu-menu-responsive-links a[href*="instagram.com"]::before { content: "\f16d"; }
+.am-highlight-instagram:has(.tb-megamenu a[href*="instagram.com"], .block-menu-menu-responsive-links a[href*="instagram.com"]) .am-social--instagram { display: none; }
+.am-highlight-youtube  .tb-megamenu .nav > li > a[href*="youtube.com"],
+.am-highlight-youtube  .tb-megamenu .nav > li > a[href*="youtu.be"] {
+  background-color: #cc0000 !important; color: #fff !important; box-shadow: none !important;
+}
+.am-highlight-youtube  .tb-megamenu .nav > li > a[href*="youtube.com"]:hover,
+.am-highlight-youtube  .tb-megamenu .nav > li > a[href*="youtu.be"]:hover,
+.am-highlight-youtube  .tb-megamenu .nav > li > a[href*="youtube.com"]:focus-visible,
+.am-highlight-youtube  .tb-megamenu .nav > li > a[href*="youtu.be"]:focus-visible { background-color: #a80000 !important; }
+.am-highlight-youtube  .tb-megamenu a[href*="youtube.com"]::before,
+.am-highlight-youtube  .tb-megamenu a[href*="youtu.be"]::before,
+.am-highlight-youtube  .block-menu-menu-responsive-links a[href*="youtube.com"]::before,
+.am-highlight-youtube  .block-menu-menu-responsive-links a[href*="youtu.be"]::before { content: "\f16a"; }
+.am-highlight-youtube:has(.tb-megamenu a[href*="youtube.com"], .block-menu-menu-responsive-links a[href*="youtube.com"], .tb-megamenu a[href*="youtu.be"], .block-menu-menu-responsive-links a[href*="youtu.be"]) .am-social--youtube { display: none; }
+.am-highlight-twitter  .tb-megamenu .nav > li > a[href*="twitter.com"],
+.am-highlight-twitter  .tb-megamenu .nav > li > a[href*="x.com/"] {
+  background-color: #0f1419 !important; color: #fff !important; box-shadow: none !important;
+}
+.am-highlight-twitter  .tb-megamenu .nav > li > a[href*="twitter.com"]:hover,
+.am-highlight-twitter  .tb-megamenu .nav > li > a[href*="x.com/"]:hover,
+.am-highlight-twitter  .tb-megamenu .nav > li > a[href*="twitter.com"]:focus-visible,
+.am-highlight-twitter  .tb-megamenu .nav > li > a[href*="x.com/"]:focus-visible { background-color: #2a3138 !important; }
+.am-highlight-twitter  .tb-megamenu a[href*="twitter.com"]::before,
+.am-highlight-twitter  .tb-megamenu a[href*="x.com/"]::before,
+.am-highlight-twitter  .block-menu-menu-responsive-links a[href*="twitter.com"]::before,
+.am-highlight-twitter  .block-menu-menu-responsive-links a[href*="x.com/"]::before { content: "\f099"; }
+.am-highlight-twitter:has(.tb-megamenu a[href*="twitter.com"], .block-menu-menu-responsive-links a[href*="twitter.com"], .tb-megamenu a[href*="x.com/"], .block-menu-menu-responsive-links a[href*="x.com/"]) .am-social--twitter { display: none; }
+.am-highlight-facebook .tb-megamenu a[href*="facebook.com"]::before,
+.am-highlight-facebook .block-menu-menu-responsive-links a[href*="facebook.com"]::before,
+.am-highlight-instagram .tb-megamenu a[href*="instagram.com"]::before,
+.am-highlight-instagram .block-menu-menu-responsive-links a[href*="instagram.com"]::before,
+.am-highlight-youtube .tb-megamenu a[href*="youtube.com"]::before,
+.am-highlight-youtube .block-menu-menu-responsive-links a[href*="youtube.com"]::before,
+.am-highlight-youtube .tb-megamenu a[href*="youtu.be"]::before,
+.am-highlight-youtube .block-menu-menu-responsive-links a[href*="youtu.be"]::before,
+.am-highlight-twitter .tb-megamenu a[href*="twitter.com"]::before,
+.am-highlight-twitter .block-menu-menu-responsive-links a[href*="twitter.com"]::before,
+.am-highlight-twitter .tb-megamenu a[href*="x.com/"]::before,
+.am-highlight-twitter .block-menu-menu-responsive-links a[href*="x.com/"]::before {
+  font-family: FontAwesome; font-weight: normal; margin-right: 7px;
+}
 
 /* ---- Row 2: nav bar — megamenu centred ---- */
 .am-nav-row {
@@ -408,6 +468,19 @@ html.admin-bar .am-header .tb-megamenu .nav-collapse {
   color: transparent; font-size: 0; text-indent: -9999px;
 }
 #footer-wrapper .block-search-form input.form-submit:hover { background-color: #b53636; }
+/* "Follow Us" list, rendered from the theme's social URL settings */
+#footer-wrapper .block-social-links { margin-top: 26px !important; }
+#footer-wrapper .am-social-links { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; }
+#footer-wrapper .am-social-links li { margin: 0; padding: 0; list-style: none; background: none; }
+.am-social-links a {
+  width: 40px; height: 40px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  color: #fff; font-size: 1.15rem;
+  transition: background 0.18s ease;
+}
+.am-social-links a:hover { background: var(--am-accent); color: #fff; text-decoration: none; }
 .social-media-links.platforms.inline { margin: 0; padding: 0; }
 .social-media-links.platforms.inline li { display: inline-block; margin: 4px 4px 0 0; }
 .social-media-links.platforms.inline li a img { max-width: 34px; height: auto; display: block; }
@@ -516,6 +589,30 @@ html.admin-bar .am-header .tb-megamenu .nav-collapse {
   .am-header .block-menu-menu-responsive-links .menu a[href*="donate"] { background: var(--am-accent); }
   .am-header .block-menu-menu-responsive-links .menu li.last a:hover,
   .am-header .block-menu-menu-responsive-links .menu a[href*="donate"]:hover { background: #b53636; }
+  /* Highlighted social quick links: round, icon-only (label kept for screen readers). */
+  .am-highlight-facebook .block-menu-menu-responsive-links .menu a[href*="facebook.com"] {
+    width: 32px; height: 32px; padding: 0; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #1877f2; font-size: 0; line-height: 1;
+  }
+  .am-highlight-instagram .block-menu-menu-responsive-links .menu a[href*="instagram.com"] {
+    width: 32px; height: 32px; padding: 0; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #c13584; font-size: 0; line-height: 1;
+  }
+  .am-highlight-youtube .block-menu-menu-responsive-links .menu a[href*="youtube.com"],
+  .am-highlight-youtube .block-menu-menu-responsive-links .menu a[href*="youtu.be"] {
+    width: 32px; height: 32px; padding: 0; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #cc0000; font-size: 0; line-height: 1;
+  }
+  .am-highlight-twitter .block-menu-menu-responsive-links .menu a[href*="twitter.com"],
+  .am-highlight-twitter .block-menu-menu-responsive-links .menu a[href*="x.com/"] {
+    width: 32px; height: 32px; padding: 0; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #0f1419; font-size: 0; line-height: 1;
+  }
+  .am-header[class*="am-highlight-"] .block-menu-menu-responsive-links .menu a::before { margin: 0; font-size: 17px; }
 
   /* The full mega menu drops down below the header when toggled.
      Bootstrap 2 hides .nav-collapse with height:0 + overflow:hidden.
@@ -669,3 +766,15 @@ html.admin-bar .am-header .tb-megamenu .nav-collapse {
    the controls still render on top of map content. */
 .leaflet-top,
 .leaflet-bottom { z-index: 490 !important; }
+
+/* Narrow phones: keep hamburger + highlighted icons + quick links on one row. */
+@media (max-width: 400px) {
+  .am-brand .no-tabs { column-gap: 4px; }
+  .am-header .block-menu-menu-responsive-links .menu { gap: 2px; }
+  .am-header .block-menu-menu-responsive-links .menu a { padding: 8px 6px; letter-spacing: 0; }
+  .am-highlight-facebook .block-menu-menu-responsive-links .menu a[href*="facebook.com"] { width: 28px; height: 28px; padding: 0; margin-right: 2px; }
+  .am-highlight-instagram .block-menu-menu-responsive-links .menu a[href*="instagram.com"] { width: 28px; height: 28px; padding: 0; margin-right: 2px; }
+  .am-highlight-youtube .block-menu-menu-responsive-links .menu a[href*="youtube.com"], .am-highlight-youtube .block-menu-menu-responsive-links .menu a[href*="youtu.be"] { width: 28px; height: 28px; padding: 0; margin-right: 2px; }
+  .am-highlight-twitter .block-menu-menu-responsive-links .menu a[href*="twitter.com"], .am-highlight-twitter .block-menu-menu-responsive-links .menu a[href*="x.com/"] { width: 28px; height: 28px; padding: 0; margin-right: 2px; }
+  .am-header[class*="am-highlight-"] .block-menu-menu-responsive-links .menu a::before { font-size: 15px; }
+}

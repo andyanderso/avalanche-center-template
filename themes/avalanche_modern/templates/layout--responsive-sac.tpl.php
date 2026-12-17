@@ -13,6 +13,27 @@ if (!isset($instagram)) { $instagram = theme_get_setting('instagram_url'); }
 if (!isset($youtube)) { $youtube = theme_get_setting('youtube_url'); }
 if (!isset($email)) { $email = theme_get_setting('email_url'); }
 
+// Social profiles shown in the header and in the footer "Follow Us" list.
+$social_links = array();
+foreach (array(
+  'facebook' => array('Facebook', $facebook),
+  'instagram' => array('Instagram', $instagram),
+  'youtube' => array('YouTube', $youtube),
+  'twitter' => array('Twitter', $twitter),
+) as $network => $info) {
+  if (!empty($info[1])) {
+    $social_links[$network] = array('title' => $info[0], 'url' => check_url($info[1]));
+  }
+}
+
+// Which social pieces this center wants (theme settings, Social media).
+$social_header_icons = (bool) theme_get_setting('social_header_icons');
+$social_footer_list = (bool) theme_get_setting('social_footer_list');
+$header_classes = array('am-header');
+foreach (array_filter((array) theme_get_setting('social_highlight')) as $network) {
+  $header_classes[] = 'am-highlight-' . backdrop_html_class($network);
+}
+
 $is_front = backdrop_is_front_page();
 $has_sidebar = !empty($content['sidebar_first']) || !empty($content['sidebar_second']);
 // Resolve the current node (not exposed directly to the layout template).
@@ -26,18 +47,18 @@ $hide_page_title = (isset($page_node->type) && $page_node->type == 'advisory');
     <div class="am-banner"><?php print $content['banner']; ?></div>
   <?php endif; ?>
 
-  <header id="header" class="am-header">
+  <header id="header" class="<?php print implode(' ', $header_classes); ?>">
 
     <!-- Row 1: logo centred, social actions pinned right -->
     <div class="am-logo-row">
       <div class="am-brand">
         <?php print $content['header']; ?>
       </div>
+      <?php if ($social_header_icons && $social_links): ?>
       <div class="am-header-actions">
-        <?php if ($facebook): ?><a class="am-social" href="<?php print $facebook; ?>" title="Facebook" target="_blank" rel="noopener"><i class="fa fa-facebook"></i></a><?php endif; ?>
-        <?php if ($twitter): ?><a class="am-social" href="<?php print $twitter; ?>" title="Twitter" target="_blank" rel="noopener"><i class="fa fa-twitter"></i></a><?php endif; ?>
-        <?php if ($instagram): ?><a class="am-social" href="<?php print $instagram; ?>" title="Instagram" target="_blank" rel="noopener"><i class="fa fa-instagram"></i></a><?php endif; ?>
+        <?php foreach ($social_links as $network => $link): ?><a class="am-social am-social--<?php print $network; ?>" href="<?php print $link['url']; ?>" title="<?php print $link['title']; ?>" target="_blank" rel="noopener"><i class="fa fa-<?php print $network; ?>"></i></a><?php endforeach; ?>
       </div>
+      <?php endif; ?>
     </div>
 
     <!-- Row 2: megamenu navigation bar, centred -->
@@ -103,13 +124,27 @@ $hide_page_title = (isset($page_node->type) && $page_node->type == 'advisory');
 
   <footer id="footer-wrapper" class="am-footer">
     <div class="am-container">
-      <?php if (!empty($content['footer_firstcolumn']) || !empty($content['footer_secondcolumn']) || !empty($content['footer_thirdcolumn']) || !empty($content['footer_fourthcolumn']) || !empty($content['footer_fifthcolumn'])): ?>
+      <?php if (!empty($content['footer_firstcolumn']) || !empty($content['footer_secondcolumn']) || !empty($content['footer_thirdcolumn']) || !empty($content['footer_fourthcolumn']) || !empty($content['footer_fifthcolumn']) || ($social_footer_list && $social_links)): ?>
         <div id="footer-columns" class="am-footer-columns">
           <?php if (!empty($content['footer_firstcolumn'])): ?><div class="region region-footer-firstcolumn"><?php print $content['footer_firstcolumn']; ?></div><?php endif; ?>
           <?php if (!empty($content['footer_secondcolumn'])): ?><div class="region region-footer-secondcolumn"><?php print $content['footer_secondcolumn']; ?></div><?php endif; ?>
           <?php if (!empty($content['footer_thirdcolumn'])): ?><div class="region region-footer-thirdcolumn"><?php print $content['footer_thirdcolumn']; ?></div><?php endif; ?>
           <?php if (!empty($content['footer_fourthcolumn'])): ?><div class="region region-footer-fourthcolumn"><?php print $content['footer_fourthcolumn']; ?></div><?php endif; ?>
-          <?php if (!empty($content['footer_fifthcolumn'])): ?><div class="region region-footer-fifthcolumn"><?php print $content['footer_fifthcolumn']; ?></div><?php endif; ?>
+          <?php if (!empty($content['footer_fifthcolumn']) || ($social_footer_list && $social_links)): ?>
+            <div class="region region-footer-fifthcolumn">
+              <?php if (!empty($content['footer_fifthcolumn'])) { print $content['footer_fifthcolumn']; } ?>
+              <?php if ($social_footer_list && $social_links): ?>
+                <div class="block block-social-links">
+                  <h2><?php print t('Follow Us'); ?></h2>
+                  <ul class="am-social-links">
+                    <?php foreach ($social_links as $network => $link): ?>
+                      <li class="<?php print $network; ?>"><a href="<?php print $link['url']; ?>" title="<?php print $link['title']; ?>" target="_blank" rel="noopener"><i class="fa fa-<?php print $network; ?>" aria-hidden="true"></i><span class="element-invisible"><?php print $link['title']; ?></span></a></li>
+                    <?php endforeach; ?>
+                  </ul>
+                </div>
+              <?php endif; ?>
+            </div>
+          <?php endif; ?>
         </div>
       <?php endif; ?>
       <?php if (!empty($content['footer'])): ?>

@@ -12,6 +12,49 @@
  * layout, and toggled in that block's own settings — not here.)
  */
 function avalanche_modern_form_system_theme_settings_alter(&$form, &$form_state) {
+  $form['social'] = array(
+    '#type' => 'fieldset',
+    '#title' => t('Social media'),
+    '#description' => t('Enter the profiles your center uses. A blank field hides that network everywhere.'),
+    '#weight' => -20,
+    '#collapsible' => TRUE,
+    '#collapsed' => FALSE,
+  );
+  foreach (array(
+    'facebook_url' => t('Facebook URL'),
+    'instagram_url' => t('Instagram URL'),
+    'youtube_url' => t('YouTube URL'),
+    'twitter_url' => t('Twitter URL'),
+  ) as $key => $title) {
+    $form['social'][$key] = array(
+      '#type' => 'textfield',
+      '#title' => $title,
+      '#default_value' => theme_get_setting($key),
+    );
+  }
+  $form['social']['social_header_icons'] = array(
+    '#type' => 'checkbox',
+    '#title' => t('Show social icons in the header'),
+    '#default_value' => theme_get_setting('social_header_icons'),
+  );
+  $form['social']['social_footer_list'] = array(
+    '#type' => 'checkbox',
+    '#title' => t('Show a "Follow Us" list of social icons in the footer'),
+    '#default_value' => theme_get_setting('social_footer_list'),
+  );
+  $form['social']['social_highlight'] = array(
+    '#type' => 'checkboxes',
+    '#title' => t('Highlight menu links to'),
+    '#options' => array(
+      'facebook' => t('Facebook'),
+      'instagram' => t('Instagram'),
+      'youtube' => t('YouTube'),
+      'twitter' => t('Twitter / X'),
+    ),
+    '#default_value' => array_filter((array) theme_get_setting('social_highlight')),
+    '#description' => t('For the networks your center leans on. Add a link to the profile in the main menu and/or the mobile quick-links menu; a checked network\'s links get its icon and brand colour, and its small header icon is hidden so it isn\'t shown twice.'),
+  );
+
   $form['advisory_form'] = array(
     '#type' => 'fieldset',
     '#title' => t('Forecast form'),

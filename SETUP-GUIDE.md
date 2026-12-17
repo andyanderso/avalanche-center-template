@@ -12,7 +12,7 @@ provide them):
 - The go-ahead to **create the main administrator account** (you'll do this in
   Step 3).
 
-> Fill this in for your reference:d
+> Fill this in for your reference:
 > **My site address:** `________________________________`
 
 ---
@@ -71,7 +71,7 @@ This is where you make the site yours. Here's what each field does:
 | **Danger-scale preset** | **NAC** (North American) or **SAC** (South American). This sets the colors, wording, and danger-scale page used on your forecasts. It follows your language choice by default (English → NAC, Spanish → SAC), but you can pick either one. |
 | **Map center** (latitude / longitude / zoom) | Where your avalanche danger map is centered. Put the latitude and longitude in their **own separate boxes**. |
 | **Weather service** *(optional)* | The name and link of your local weather office, shown in the site header/footer. |
-| **Social media** *(optional)* | Facebook, Twitter/X, YouTube, Instagram, and email-signup links, shown wherever the site displays social links. |
+| **Social media** *(optional)* | Facebook, Twitter/X, YouTube, Instagram, and email-signup links. Leave out any network you don't use. You can choose header icons, a footer "Follow Us" list, and which networks (if any) get a highlighted menu button. |
 
 Click **Save and continue**.
 
